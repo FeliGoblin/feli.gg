@@ -12,6 +12,9 @@ function formatName(input) {
     .replace(/(^|_)([a-z])/g, (match, prefix, char) => prefix + char.toUpperCase());
 }
 
+function capitalize(val) {
+    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+}
 
 function initObsIntegration() {    
 
@@ -108,16 +111,49 @@ function initObsIntegration() {
         console.log(window.obsstudio.pluginVersion);
     }
 
+    // WIP
+    window.addEventListener('overlay-alert', function(event) {
+        console.log(event.detail);
+        switch (event.detail.triggerName) {
+            case "Subscription":
+                let tier = event.detail.tier
+                if (tier === "prime") {
+                    tier = "with " + capitalize(tier);
+                } else {
+                    tier = "at " + capitalize(tier);
+                }
+                console.log(`${event.detail.user} subscribed ${tier}!`);
 
-    window.addEventListener('obsTransitionChanged', function(event) {
-        const transition_name = event.detail.name
-        console.log('Transition:', transition_name);
+            case "Raid":
+                console.log(`${event.detail.user} raided with ${event.detail.viewers} viewers!`);
 
-        if (!transition_name.startsWith("BR_")) return;
+            case "Donation":
+                let d_message = "";
+                if (event.detail.isPublic && event.detail.message[0] != "%" ) { 
+                    d_message = event.detail.message; 
+                }
+                console.log(`${event.detail.from} just donated ${event.detail.amount} ${event.detail.currency}!`);
+                console.log(d_message);
 
-        const action = TRANSITION_ACTIONS[transition_name.slice(3)];
+            case "Cheer":
+                let c_message = "";
+                if (event.detail.message[0] != "%" ) { 
+                    c_message = event.detail.message; 
+                }
+                console.log(`${event.detail.user} just cheered with ${event.detail.bits} bits!`);
+                console.log(c_message);
+        }
+    })
+    // ---
+
+    window.addEventListener('overlay-transition', function(event) {
+        console.log('Transition:', event.detail.triggerName);
+
+        if (!event.detail.triggerName.startsWith("BR_")) return;
+
+        const action = TRANSITION_ACTIONS[event.detail.triggerName.slice(3)];
         if (!action) {
-            console.warn('Unknown transition:', transition_name);
+            console.warn('Unknown transition:', event.detail.triggerName);
             return;
         }
 
