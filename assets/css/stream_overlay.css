@@ -1,7 +1,8 @@
-
 :root {
     --bg-color: #151720;
     --text-color: #fff;
+
+	--alert-text-height: 30px;
 
     --text-width: 2500px;
     --text-height: 100px;
@@ -20,6 +21,9 @@
     --cam-border: 10px;
     --cam-width: 1920px;
     --cam-height: 1080px;
+
+    --alert-cursor-bottom: 6px;
+    --alert-cursor-margin-left: 15px;
 
     --cursor-bottom: 22px;
     --cursor-margin-left: 40px;
@@ -52,6 +56,36 @@
 #stream_overlay 
 .show_background {
     background-color: var(--bg-color) !important;
+}
+
+#overlay_alert_wrapper {
+    z-index: 2;
+    text-align: center;
+    color: var(--text-color);
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    margin: 0 auto;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: 
+        opacity var(--text-opacity-time) ease;
+}
+
+#overlay_alert_message, #overlay_alert_submessage {
+    width: 0;
+    max-width: fit-content;
+    overflow: hidden;
+    height: var(--alert-text-height);
+    word-break: break-all;
+    transition: width var(--type-erase-time) linear;
+}
+
+#overlay_alert_submessage {
+    position: absolute;
+    top: 40px;
+    font-size: 25px;
 }
 
 #stream_overlay 
@@ -87,13 +121,47 @@
 }
 
 #stream_overlay 
+#alert-wrap {
+    font-size: var(--alert-text-height);
+    line-height: var(--alert-text-height);
+    min-width: var(--text-width);
+
+    position: relative;
+    display: flex;
+    justify-content: center;
+    font-family: 'Press Start 2P', cursive;
+    color: white;
+    font-variant-ligatures: none;
+    letter-spacing: 0;
+    font-feature-settings: "liga" 0, "kern" 0;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    text-align: left;
+    letter-spacing: 0px;
+}
+
+#alert-wrap span {
+	overflow: hidden;
+    display: inline-block;
+}
+
+#stream_overlay 
 #title-wrap {
     font-size: var(--text-height);
     line-height: var(--text-height);
     min-width: var(--text-width);
 }
 
-#stream_overlay 
+#overlay_alert_wrapper 
+#cursor {
+    bottom: var(--alert-cursor-bottom);
+    margin-left: var(--alert-cursor-margin-left);
+    animation: 
+        cursor_blink var(--cursor-blink-time) steps(1) infinite both,
+        rgb_text_bigger var(--rgb-time) steps(9) infinite alternate;
+}
+
+#overlay_text_wrapper 
 #cursor {
     bottom: var(--cursor-bottom);
     margin-left: var(--cursor-margin-left);

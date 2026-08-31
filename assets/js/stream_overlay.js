@@ -17,7 +17,6 @@ function capitalize(val) {
 }
 
 function initObsIntegration() {    
-
     const warning = document.getElementById('warning');
     const overlayTextWrapper = document.getElementById('overlay_text_wrapper');
     const overlayText = document.getElementById('overlay_text');
@@ -110,41 +109,6 @@ function initObsIntegration() {
     else {
         console.log(window.obsstudio.pluginVersion);
     }
-
-    // WIP
-    window.addEventListener('overlay-alert', function(event) {
-        console.log(event.detail);
-        switch (event.detail.triggerName) {
-            case "Subscription":
-                let tier = event.detail.tier
-                if (tier === "prime") {
-                    tier = "with " + capitalize(tier);
-                } else {
-                    tier = "at " + capitalize(tier);
-                }
-                console.log(`${event.detail.user} subscribed ${tier}!`);
-
-            case "Raid":
-                console.log(`${event.detail.user} raided with ${event.detail.viewers} viewers!`);
-
-            case "Donation":
-                let d_message = "";
-                if (event.detail.isPublic && event.detail.message[0] != "%" ) { 
-                    d_message = event.detail.message; 
-                }
-                console.log(`${event.detail.from} just donated ${event.detail.amount} ${event.detail.currency}!`);
-                console.log(d_message);
-
-            case "Cheer":
-                let c_message = "";
-                if (event.detail.message[0] != "%" ) { 
-                    c_message = event.detail.message; 
-                }
-                console.log(`${event.detail.user} just cheered with ${event.detail.bits} bits!`);
-                console.log(c_message);
-        }
-    })
-    // ---
 
     window.addEventListener('overlay-transition', function(event) {
         console.log('Transition:', event.detail.triggerName);
