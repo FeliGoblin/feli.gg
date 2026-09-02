@@ -9,15 +9,6 @@ prefix: FELI
 typing_text_1: "&nbsp;GOBLIN"
 typing_text_2: .GG
 
-# Stream Overlay settings
-statuses:
-  - name: "Text_Starting_Soon"
-    text: "STARTING SOON"
-  - name: "Text_Be_Right_Back"
-    text: "BE RIGHT BACK"
-  - name: "Text_Stream_Ending"
-    text: "STREAM ENDING"
-
 # User settings
 username: FeliGoblin
 user_description: Hobby programmer and streamer :)

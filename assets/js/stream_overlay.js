@@ -1,21 +1,6 @@
 ---
 ---
 
-function formatName(input) {
-  if (typeof input !== "string") return "";
-
-  if (!input.startsWith("BR_")) return "";
-
-  return input
-    .slice(3)
-    .toLowerCase()
-    .replace(/(^|_)([a-z])/g, (match, prefix, char) => prefix + char.toUpperCase());
-}
-
-function capitalize(val) {
-    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
-}
-
 function initObsIntegration() {    
     const warning = document.getElementById('warning');
     const overlayTextWrapper = document.getElementById('overlay_text_wrapper');
@@ -24,56 +9,40 @@ function initObsIntegration() {
     const particles = document.getElementById('particles-js');
 
     const TRANSITION_ACTIONS = {
-      Show_Background: () => {
-        particles.classList.add('show_background');
+      Background: (data) => {
+        if (data.show) {
+            particles.classList.add('show_background');
+        } else {
+            particles.classList.remove('show_background');
+        }
       },
-      Hide_Background: () => {
-        particles.classList.remove('show_background');
+      Particles: (data) => {
+        particles.style.opacity = (data.show ? "1" : "0");
       },
-
-      Show_Particles: () => {
-        particles.style.opacity = "1";
+      Camera: (data) => {
+        if (data.show) {
+            overlayTextWrapper.classList.add('text_position_top');
+            overlayCam.classList.add('show_cam');
+        } else {
+            overlayTextWrapper.classList.remove('text_position_top');
+            overlayCam.classList.remove('show_cam');
+        }
       },
-      Hide_Particles: () => {
-        particles.style.opacity = "0";
+      Typing: (data) => {
+        overlayText.style.width = (data.show ? "100%" : "0");
       },
-
-      Show_Camera: () => {
-        overlayTextWrapper.classList.add('text_position_top');
-        overlayCam.classList.add('show_cam');
+      Text: (data) => {
+        overlayTextWrapper.style.opacity = (data.show ? "1" : "0");
       },
-      Hide_Camera: () => {
-        overlayTextWrapper.classList.remove('text_position_top');
-        overlayCam.classList.remove('show_cam');
-      },
-
-      Type_Text: () => {
-        overlayText.style.width = "100%";
-      },
-      Untype_Text: () => {
-        overlayText.style.width = "0";
-      },
-
-      Show_Text: () => {
-        overlayTextWrapper.style.opacity = "1";
-      },
-      Hide_Text: () => {
-        overlayTextWrapper.style.opacity = "0";
-      },
-    };
-
-    const STATUSES = {{ site.statuses | jsonify }};
-    for (const status of STATUSES) {
-      if (status.name) {
-        TRANSITION_ACTIONS[status.name] = () => {
-          overlayText.textContent = status.text;
-        };
+      Text_Content: (data) => {
+        overlayText.textContent = data.text;
       }
-    }
+    };
 
     // Not in OBS: show instructions and testing buttons
     if (!window.obsstudio) {
         console.warn('obsstudio API not available (probably not running inside OBS)');
+    /*
         warning.style.display = 'block';
         document.body.style.backgroundColor = "#000";
 
@@ -105,23 +74,23 @@ function initObsIntegration() {
         TRANSITION_ACTIONS["Type_Text"]()
 
       return;
+    */
     }
     else {
         console.log(window.obsstudio.pluginVersion);
     }
 
     window.addEventListener('overlay-transition', function(event) {
-        console.log('Transition:', event.detail.triggerName);
+        let trigger = event.detail.trigger
+        console.log('Transition:', trigger);
 
-        if (!event.detail.triggerName.startsWith("BR_")) return;
-
-        const action = TRANSITION_ACTIONS[event.detail.triggerName.slice(3)];
+        const action = TRANSITION_ACTIONS[trigger];
         if (!action) {
-            console.warn('Unknown transition:', event.detail.triggerName);
+            console.warn('Unknown transition:', trigger);
             return;
         }
 
-        action();
+        action(event.detail);
     })
 }
 
