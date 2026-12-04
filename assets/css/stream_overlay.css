@@ -3,6 +3,7 @@
     --text-color: #fff;
 
 	--alert-text-height: 30px;
+	--logo-text-height: 50px;
 
     --text-width: 2500px;
     --text-height: 100px;
@@ -103,6 +104,22 @@
     transition: 
         top var(--cam-move-time) ease,
         opacity var(--text-opacity-time) ease;
+}
+
+#stream_overlay
+#logo {
+    z-index: 2;
+    text-align: center;
+    color: var(--text-color);
+    position: absolute;
+    top: 97%;
+    left: 50%;
+    margin: 0 auto;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    font-size: var(--logo-text-height);
+    line-height: var(--logo-text-height);
+    font-family: 'Press Start 2P', cursive;
 }
 
 #stream_overlay 

@@ -9,11 +9,19 @@
     Height 1440<br/>
     Page permissions: Read access to user Information
     </p>
-    <p id="TRANSITION_ACTIONS">
-    Create Scene Transitions (any settings):
-    </p>
     <p>
-    Toggle a Scene Transition to animate..<br/>
-    Can use Stream Deck with the OBS Studio plugin.
+    To animate, call:
+    <pre>
+    <code>
+    simpleobsws.Request(
+        "CallVendorRequest",
+        {
+            "vendorName": "obs-browser",
+            "requestType": "emit_event",
+            "requestData": {"event_name": event_name, "event_data": event_data},
+        },
+    )
+    </code>
+    </pre>
     </p>
 </div>
